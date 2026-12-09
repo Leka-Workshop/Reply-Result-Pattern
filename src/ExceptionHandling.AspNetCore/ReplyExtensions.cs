@@ -8,7 +8,7 @@ namespace ExceptionHandling.AspNetCore
  {
   public static IActionResult ToIActionResult<T>(this Reply<T> reply, ControllerBase controller)
   {
-   if (reply.IsSuccess || reply.Error is null)
+   if (reply.IsSuccess)
    {
     return controller.Ok(reply.Value);
    }
@@ -18,7 +18,7 @@ namespace ExceptionHandling.AspNetCore
 
   public static ActionResult<T> ToActionResult<T>(this Reply<T> reply, ControllerBase controller)
   {
-   if (reply.IsSuccess || reply.Error is null)
+   if (reply.IsSuccess)
    {
     return controller.Ok(reply.Value);
    }
@@ -36,6 +36,11 @@ namespace ExceptionHandling.AspNetCore
     instance: controller.Request.Path);
 
    problem.Extensions["timestamp"] = DateTime.UtcNow;
+
+   if (error.Payload is not null)
+   {
+    problem.Extensions["payload"] = error.Payload;
+   }
 
    return new ObjectResult(problem) { StatusCode = problem.Status };
   }

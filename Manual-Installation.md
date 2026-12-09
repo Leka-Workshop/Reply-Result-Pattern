@@ -10,7 +10,7 @@ git clone <RepositoryURL>
 **2. Move the required files into your project**
 Copy the directories `src/ExceptionHandling` and `src/ExceptionHandling.AspNetCore`, plus the file `Directory.Build.props`, into your project folder, at the same level as your solution file.
 
-> **Already have a `Directory.Build.props`?** Don't overwrite it. Merge the properties from this one into yours instead, and make sure `TargetFramework` resolves to `net8.0` (or newer) for the two libraries. Without a target framework, the libraries won't build.
+> **Already have a `Directory.Build.props`?** Don't overwrite it. Merge the properties from this one into yours instead, and make sure `TargetFramework` resolves to `net10.0` (or newer) for the two libraries. Without a target framework, the libraries won't build.
 
 Your folder should look like this:
 

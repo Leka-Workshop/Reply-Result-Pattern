@@ -1,11 +1,16 @@
+using System.Diagnostics.CodeAnalysis;
 using ExceptionHandling.Error;
 
 namespace ExceptionHandling.Reply
 {
  public class Reply
  {
+  [MemberNotNullWhen(false, nameof(Error))]
   public bool IsSuccess { get; }
+
+  [MemberNotNullWhen(true, nameof(Error))]
   public bool IsFailure => !IsSuccess;
+
   public IError? Error { get; }
 
   protected Reply(bool isSuccess, IError? error)

@@ -5,7 +5,7 @@ A small Result pattern for .NET: `Reply` / `Reply<T>` put success and failure in
 
 ```
 Reply/
-├── Directory.Build.props              # shared settings (net8.0, nullable, version)
+├── Directory.Build.props              # shared settings (net10.0, nullable, version)
 ├── Reply.sln
 └── src/
     ├── ExceptionHandling/             # core library, zero dependencies
