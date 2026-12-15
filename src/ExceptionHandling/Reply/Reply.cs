@@ -81,6 +81,17 @@ namespace ExceptionHandling.Reply
    return new(false, error);
   }
 
+  /// <summary>
+  /// Create a failure for any HTTP status code. Unsupported codes fall back to 500 (Internal Server Error)
+  /// </summary>
+  public static Reply HttpError(int statusCode, string errorMessage, object? payload = null)
+  {
+   var (status, title) = StatusCodeTitles.Get(statusCode);
+
+   var error = new ErrorCore(title, errorMessage, status, payload);
+   return new(false, error);
+  }
+
   #endregion
  }
 
@@ -157,6 +168,17 @@ namespace ExceptionHandling.Reply
   public static new Reply<T> FatalError(Exception ex, object? payload = null)
   {
    var error = ErrorCore.FatalError(ex, payload);
+   return new(error);
+  }
+
+  /// <summary>
+  /// Create a failure for any HTTP status code. Unsupported codes fall back to 500 (Internal Server Error)
+  /// </summary>
+  public static new Reply<T> HttpError(int statusCode, string errorMessage, object? payload = null)
+  {
+   var (status, title) = StatusCodeTitles.Get(statusCode);
+
+   var error = new ErrorCore(title, errorMessage, status, payload);
    return new(error);
   }
 

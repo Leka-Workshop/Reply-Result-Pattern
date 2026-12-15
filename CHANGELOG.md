@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-15
+
+### Added
+- `Reply.HttpError(int statusCode, string errorMessage, object? payload = null)` and
+  `Reply<T>.HttpError(...)` create a failure for any HTTP status code, not only the ones that have a
+  dedicated helper (for example `429`, `503` or `422`). The error title is looked up from the status code.
+  Status codes that are not supported fall back to `500` (`Internal Server Error`).
+- Internal `StatusCodeTitles` lookup with titles for the common 4xx and 5xx status codes.
+- Unit tests for `HttpError` covering supported codes, the `500` fallback, and the generic `Reply<T>` variant.
+
+### Changed
+- `ErrorCore` constructor is now `internal` (was `private`) so `Reply` / `Reply<T>` can build errors
+  with an arbitrary status code. It is not part of the public API.
+
 ## [1.1.0] - 2026-12-09
 
 ### Changed

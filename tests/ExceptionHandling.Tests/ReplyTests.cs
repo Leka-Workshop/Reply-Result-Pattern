@@ -117,4 +117,77 @@ public class ReplyTests
         Assert.Equal(500, Reply<int>.FatalError("m").Error!.StatusCode);
         Assert.Equal(500, Reply<int>.FatalError(new Exception("m")).Error!.StatusCode);
     }
+
+    [Theory]
+    [InlineData(400, "Bad Request")]
+    [InlineData(401, "Unauthorized")]
+    [InlineData(404, "Not Found")]
+    [InlineData(418, "I'm a teapot")]
+    [InlineData(422, "Unprocessable Content")]
+    [InlineData(429, "Too Many Requests")]
+    [InlineData(500, "Internal Server Error")]
+    [InlineData(503, "Service Unavailable")]
+    public void HttpError_SupportedStatusCode_SetsTitleAndStatusCode(int status, string title)
+    {
+        var reply = ReplyType.HttpError(status, "msg", 1);
+
+        Assert.True(reply.IsFailure);
+        Assert.Equal(status, reply.Error!.StatusCode);
+        Assert.Equal(title, reply.Error.Title);
+        Assert.Equal("msg", reply.Error.Message);
+        Assert.Equal(1, reply.Error.Payload);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    [InlineData(200)]
+    [InlineData(302)]
+    [InlineData(499)]
+    [InlineData(599)]
+    public void HttpError_UnsupportedStatusCode_FallsBackToInternalServerError(int status)
+    {
+        var reply = ReplyType.HttpError(status, "msg");
+
+        Assert.True(reply.IsFailure);
+        Assert.Equal(500, reply.Error!.StatusCode);
+        Assert.Equal("Internal Server Error", reply.Error.Title);
+        Assert.Equal("msg", reply.Error.Message);
+    }
+
+    [Fact]
+    public void HttpError_WithoutPayload_HasNullPayload()
+    {
+        Assert.Null(ReplyType.HttpError(404, "msg").Error!.Payload);
+        Assert.Null(Reply<int>.HttpError(404, "msg").Error!.Payload);
+    }
+
+    [Theory]
+    [InlineData(409, "Conflict")]
+    [InlineData(451, "Unavailable For Legal Reasons")]
+    [InlineData(502, "Bad Gateway")]
+    public void Generic_HttpError_SupportedStatusCode_ReturnsFailure(int status, string title)
+    {
+        var reply = Reply<int>.HttpError(status, "msg", "p");
+
+        Assert.True(reply.IsFailure);
+        Assert.Equal(default, reply.Value);
+        Assert.Equal(status, reply.Error!.StatusCode);
+        Assert.Equal(title, reply.Error.Title);
+        Assert.Equal("msg", reply.Error.Message);
+        Assert.Equal("p", reply.Error.Payload);
+    }
+
+    [Theory]
+    [InlineData(200)]
+    [InlineData(599)]
+    public void Generic_HttpError_UnsupportedStatusCode_FallsBackToInternalServerError(int status)
+    {
+        var reply = Reply<string>.HttpError(status, "msg");
+
+        Assert.True(reply.IsFailure);
+        Assert.Null(reply.Value);
+        Assert.Equal(500, reply.Error!.StatusCode);
+        Assert.Equal("Internal Server Error", reply.Error.Title);
+    }
 }

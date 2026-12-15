@@ -7,7 +7,7 @@ namespace ExceptionHandling.Error
   public int StatusCode { get; }
   public object? Payload { get; }
 
-  private ErrorCore(string title, string message, int statusCode, object? payload)
+  internal ErrorCore(string title, string message, int statusCode, object? payload)
   {
    Title = title;
    Message = message;
