@@ -26,7 +26,7 @@ namespace ExceptionHandling.AspNetCore
    return ToProblem(reply.Error, controller);
   }
 
-  private static ObjectResult ToProblem(IError error, ControllerBase controller)
+  internal static ObjectResult ToProblem(IError error, ControllerBase controller)
   {
    var problem = controller.ProblemDetailsFactory.CreateProblemDetails(
     controller.HttpContext,

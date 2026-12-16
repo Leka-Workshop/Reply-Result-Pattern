@@ -191,6 +191,30 @@ namespace ExceptionHandling.Reply
   /// </summary>
   public static implicit operator Reply<T>(T value) => new(value);
 
+  /// <summary>
+  /// Use a Reply&lt;T&gt; wherever a Reply&lt;T, IError&gt; is expected (e.g. to Map, Bind or MapError it).
+  /// </summary>
+  public static implicit operator Reply<T, IError>(Reply<T> reply)
+  {
+   ArgumentNullException.ThrowIfNull(reply);
+
+   return reply.IsSuccess
+    ? Reply<T, IError>.Success(reply.Value!)
+    : Reply<T, IError>.Failure(reply.Error);
+  }
+
+  /// <summary>
+  /// Bring a Reply&lt;T, IError&gt; back to the standard Reply&lt;T&gt;.
+  /// </summary>
+  public static implicit operator Reply<T>(Reply<T, IError> reply)
+  {
+   ArgumentNullException.ThrowIfNull(reply);
+
+   return reply.IsSuccess
+    ? new Reply<T>(reply.Value!)
+    : new Reply<T>(reply.Error);
+  }
+
   #endregion
  }
 }

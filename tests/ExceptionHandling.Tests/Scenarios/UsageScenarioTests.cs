@@ -12,7 +12,6 @@ using ReplyType = ExceptionHandling.Reply.Reply;
 namespace ExceptionHandling.Tests.Scenarios;
 
 // Realistic usage scenarios for the Reply library: a small domain service that returns
-// https://mirzaleka.medium.com/result-pattern-in-asp-net-core-build-your-own-api-error-handling-1a1e307bb813
 // Reply / Reply<T>, consumed the way a controller would.
 
 public sealed class Author

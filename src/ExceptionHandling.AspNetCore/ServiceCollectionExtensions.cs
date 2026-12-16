@@ -15,5 +15,18 @@ namespace ExceptionHandling.AspNetCore
 
    return services;
   }
+
+  /// <summary>
+  /// Registers the mapper that turns <typeparamref name="TError"/> into an HTTP response
+  /// for Reply&lt;T, TError&gt;.ToActionResult(this) / ToIActionResult(this).
+  /// </summary>
+  public static IServiceCollection AddReplyErrorMapper<TError, TMapper>(this IServiceCollection services)
+   where TError : notnull
+   where TMapper : class, IErrorResponseMapper<TError>
+  {
+   services.AddScoped<IErrorResponseMapper<TError>, TMapper>();
+
+   return services;
+  }
  }
 }

@@ -18,6 +18,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\ExceptionHandling\ExceptionHandling.csproj" />
     <ProjectReference Include="..\..\src\ExceptionHandling.AspNetCore\ExceptionHandling.AspNetCore.csproj" />
+    <ProjectReference Include="..\..\examples\ExceptionHandling.Examples\ExceptionHandling.Examples.csproj" />
   </ItemGroup>
 
   <ItemGroup>
