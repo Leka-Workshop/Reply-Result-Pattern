@@ -47,7 +47,6 @@ Reply/
 ├── Reply.sln
 ├── README.md
 ├── CHANGELOG.md
-├── ROADMAP.md                             # planned for 1.4.0
 ├── LICENSE.md
 ├── Manual-Installation.md
 ├── docs/

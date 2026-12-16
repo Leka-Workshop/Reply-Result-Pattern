@@ -1,6 +1,8 @@
 # Reply
 A small Result pattern for .NET: `Reply` / `Reply<T>` put success and failure into the method signature, with consistent errors, and `Reply<T, TError>` lets each endpoint use its own error model. Includes an optional ASP.NET Core integration. MIT-licensed, free to copy. See [LICENSE.md](LICENSE.md).
 
+![Reply pattern](docs/reply-walkthrough.png)
+
 ## Repository layout
 
 ```
@@ -9,7 +11,6 @@ Reply/
 ├── Reply.sln
 ├── README.md
 ├── CHANGELOG.md
-├── ROADMAP.md                             # planned for 1.4.0
 ├── LICENSE.md
 ├── Manual-Installation.md
 ├── docs/
